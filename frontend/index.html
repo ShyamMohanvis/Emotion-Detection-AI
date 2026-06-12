@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion.AI — Deep Facial Expression Analytics</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Emotion.AI is an ultra-premium, real-time facial expression analytics dashboard. Powered by advanced Vision Transformers (ViT) and computer vision.">
+    <meta name="keywords" content="facial emotion recognition, emotion detection, vision transformer, vit, deep learning, computer vision, webcam analytics">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css" id="theme-link">
+</head>
+<body>
+    <!-- Premium Interactive Background -->
+    <div class="glow-container">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+        <div class="glow-grid"></div>
+    </div>
+    
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-box">
+                    <i class="fa-solid fa-brain logo-icon"></i>
+                </div>
+                <span class="logo-text">EMOTION<span class="dot">.AI</span></span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Premium Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Deep Facial Expression Analytics</h1>
+            <p class="hero-subtitle">Real-time facial expression recognition and multi-emotion analysis using advanced cognitive vision engines.</p>
+        </section>
+        
+        <!-- Tab Navigation -->
+        <nav class="navigation-tabs">
+            <button class="tab-btn active" data-tab="image-tab">
+                <i class="fa-solid fa-image"></i> <span>Image Upload</span>
+            </button>
+            <button class="tab-btn" data-tab="video-tab">
+                <i class="fa-solid fa-film"></i> <span>Video Analytics</span>
+            </button>
+            <button class="tab-btn" data-tab="webcam-tab">
+                <i class="fa-solid fa-video"></i> <span>Live Webcam</span>
+            </button>
+        </nav>
+
+        <!-- Main Dashboard Split Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Side: Interactive Controls / Input Preview -->
+            <section class="glass-card main-workspace">
+                
+                <!-- Image Upload Tab Content -->
+                <div id="image-tab" class="tab-content active">
+                    <div class="card-header">
+                        <h2>Analyze Single Image</h2>
+                        <p>Upload a photo to detect faces and classify detailed expressions.</p>
+                    </div>
+                    
+                    <div class="dropzone" id="imageDropzone">
+                        <input type="file" id="imageInput" accept="image/*" class="file-input">
+                        <div class="drop-icon-wrapper">
+                            <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+                        </div>
+                        <p class="drop-text">Drag & drop image here or <span>browse files</span></p>
+                        <p class="drop-help">Supports JPEG, PNG, WEBP up to 5MB</p>
+                    </div>
+                    
+                    <div class="preview-container hidden" id="imagePreviewContainer">
+                        <div class="image-wrapper">
+                            <img id="imagePreview" src="" alt="Source preview">
+                        </div>
+                        <button class="btn btn-secondary mt-3" id="resetImageBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Upload Another
+                        </button>
+                    </div>
+
+                    <!-- Quick Try Samples Grid -->
+                    <div class="samples-wrapper" id="imageSamplesWrapper">
+                        <span class="samples-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Try Demo:</span>
+                        <div class="samples-grid">
+                            <button class="sample-btn" data-sample="happy_sample.png">
+                                <img src="/samples/happy_sample.png" alt="Happy face sample">
+                                <span class="sample-btn-tag">Happy</span>
+                            </button>
+                            <button class="sample-btn" data-sample="surprised_sample.png">
+                                <img src="/samples/surprised_sample.png" alt="Surprised face sample">
+                                <span class="sample-btn-tag">Surprised</span>
+                            </button>
+                            <button class="sample-btn" data-sample="neutral_sample.png">
+                                <img src="/samples/neutral_sample.png" alt="Neutral face sample">
+                                <span class="sample-btn-tag">Neutral</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Upload Tab Content -->
+                <div id="video-tab" class="tab-content">
+                    <div class="card-header">
+                        <h2>Process Video File</h2>
+                        <p>Analyze pre-recorded videos frame-by-frame and visualize emotion dynamics.</p>
+                    </div>
+                    
+                    <div class="dropzone" id="videoDropzone">
+                        <input type="file" id="videoInput" accept="video/*" class="file-input">
+                        <div class="drop-icon-wrapper">
+                            <i class="fa-solid fa-file-video drop-icon"></i>
+                        </div>
+                        <p class="drop-text">Drag & drop video file here or <span>browse files</span></p>
+                        <p class="drop-help">Supports MP4, AVI, MOV up to 30MB</p>
+                    </div>
+                    
+                    <div class="preview-container hidden" id="videoPreviewContainer">
+                        <div class="video-loader" id="videoLoader">
+                            <div class="spinner-wrapper">
+                                <div class="spinner"></div>
+                                <div class="spinner-inner"></div>
+                            </div>
+                            <p class="mt-4 text-cyan">Processing video frames... This may take a moment.</p>
+                            <span class="loading-subtext">Running face detection + ViT emotion classification...</span>
+                        </div>
+                        <div class="video-result hidden" id="videoResult">
+                            <div class="video-wrapper">
+                                <video id="videoPlayer" controls></video>
+                            </div>
+                            <div class="action-buttons mt-3">
+                                <a href="" id="downloadVideoBtn" download class="btn btn-primary">
+                                    <i class="fa-solid fa-download"></i> Download Annotated Video
+                                </a>
+                                <button class="btn btn-secondary" id="resetVideoBtn">
+                                    <i class="fa-solid fa-rotate-left"></i> Upload Another
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Webcam Tab Content -->
+                <div id="webcam-tab" class="tab-content">
+                    <div class="card-header">
+                        <h2>Real-time Webcam Tracker</h2>
+                        <p>Allow camera access to run live predictions using browser WebRTC.</p>
+                    </div>
+                    
+                    <div class="webcam-controls text-center">
+                        <button class="btn btn-primary btn-lg" id="startWebcamBtn">
+                            <i class="fa-solid fa-camera"></i> Start Camera Stream
+                        </button>
+                    </div>
+
+                    <!-- Webcam Viewfinder Placeholder -->
+                    <div class="webcam-placeholder" id="webcamPlaceholder">
+                        <div class="viewfinder-box">
+                            <div class="face-scanner-silhouette">
+                                <i class="fa-solid fa-face-smile-wink silhouette-icon"></i>
+                                <div class="scanning-line"></div>
+                            </div>
+                            <div class="viewfinder-corner top-left"></div>
+                            <div class="viewfinder-corner top-right"></div>
+                            <div class="viewfinder-corner bottom-left"></div>
+                            <div class="viewfinder-corner bottom-right"></div>
+                            <p class="placeholder-text">Camera stream offline</p>
+                            <span class="placeholder-subtext">Click "Start Camera Stream" above to activate cognitive facial analysis.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-container hidden" id="webcamPreviewContainer">
+                        <div class="webcam-wrapper" style="position: relative;">
+                            <video id="webcamElement" autoplay playsinline muted></video>
+                            <canvas id="webcamCanvas" class="hidden"></canvas>
+                            <div class="camera-lens-frame"></div>
+                        </div>
+                        <div class="webcam-action-buttons mt-3 d-flex justify-content-center gap-3">
+                            <button class="btn btn-success" id="captureWebcamBtn">
+                                <i class="fa-solid fa-camera-retro"></i> Capture Frame
+                            </button>
+                            <button class="btn btn-secondary" id="resumeWebcamBtn" class="hidden" style="display: none;">
+                                <i class="fa-solid fa-play"></i> Resume Feed
+                            </button>
+                            <button class="btn btn-danger" id="stopWebcamBtn">
+                                <i class="fa-solid fa-video-slash"></i> Stop Stream
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Side: Real-time Analytics & Charts -->
+            <section class="glass-card analytics-workspace">
+                <div class="card-header">
+                    <h2>Analytics Dashboard</h2>
+                    <p>Dynamic classification results and statistics.</p>
+                </div>
+                
+                <div class="analytics-placeholder" id="analyticsPlaceholder">
+                    <div class="skeleton-mesh">
+                        <div class="scanner-grid"></div>
+                        <div class="skeleton-face-outline">
+                            <svg class="face-mesh-svg" viewBox="0 0 100 100">
+                                <circle cx="35" cy="40" r="1.5" class="mesh-point pulse-node"></circle>
+                                <circle cx="65" cy="40" r="1.5" class="mesh-point pulse-node"></circle>
+                                <circle cx="50" cy="55" r="1.5" class="mesh-point pulse-node"></circle>
+                                <circle cx="50" cy="70" r="1.5" class="mesh-point pulse-node"></circle>
+                                <path d="M 35 40 Q 50 45 65 40" fill="none" stroke="rgba(0, 242, 254, 0.25)" stroke-width="0.5"></path>
+                                <path d="M 40 70 Q 50 75 60 70" fill="none" stroke="rgba(0, 242, 254, 0.25)" stroke-width="0.5"></path>
+                                <path d="M 50 40 L 50 55 L 45 62 L 50 62 L 55 62 Z" fill="none" stroke="rgba(0, 242, 254, 0.25)" stroke-width="0.5"></path>
+                                <ellipse cx="50" cy="50" rx="35" ry="42" fill="none" stroke="rgba(0, 242, 254, 0.15)" stroke-width="0.75" stroke-dasharray="2, 2"></ellipse>
+                            </svg>
+                            <div class="scanner-horizontal-line"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-status-wrapper">
+                        <p class="skeleton-title" id="skeletonTitle">Awaiting Telemetry Feed</p>
+                        <span class="skeleton-subtitle" id="skeletonSubtitle">Initiate a preview on the left panel to map face geometries.</span>
+                    </div>
+                    
+                    <!-- skeleton grid mapping -->
+                    <div class="metrics-grid skeleton-blur mt-4">
+                        <div class="metric-card skeleton-item">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long mt-2"></div>
+                        </div>
+                        <div class="metric-card skeleton-item">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long mt-2"></div>
+                        </div>
+                        <div class="metric-card skeleton-item">
+                            <div class="skeleton-line short"></div>
+                            <div class="skeleton-line long mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-content hidden" id="analyticsContent">
+                    <!-- Key Metric Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Dominant Emotion</span>
+                            <span class="metric-value text-purple" id="valDominant">Neutral</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Confidence</span>
+                            <span class="metric-value text-cyan" id="valConfidence">0.0%</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Faces Detected</span>
+                            <span class="metric-value" id="valFaces">0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart Sections -->
+                    <div class="charts-container mt-4">
+                        <div class="chart-wrapper">
+                            <h3>Emotion Distribution</h3>
+                            <div class="chart-canvas-wrapper doughnut-wrapper">
+                                <canvas id="pieChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper mt-4">
+                            <h3>Expression Strengths</h3>
+                            <div class="chart-canvas-wrapper">
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper mt-4 hidden" id="timelineChartWrapper">
+                            <h3>Timeline Dynamics</h3>
+                            <div class="chart-canvas-wrapper">
+                                <canvas id="lineChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Emotion.AI</p>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="/js/app.js"></script>
+</body>
+</html>
