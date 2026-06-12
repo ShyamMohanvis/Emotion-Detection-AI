@@ -50,7 +50,6 @@ outputs/
 *.mov
 
 # Ignore raw data / datasets
-dataset/
 data/
 
 # OS generated files
