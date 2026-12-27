@@ -1,6 +1,6 @@
 # Emotion.AI - Deep Facial Expression Analytics
 
-Emotion.AI is a full-stack, end-to-end computer vision application that analyzes human facial expressions from images, pre-recorded videos, and live webcam streams. It features a Hugging Face Vision Transformer (ViT) pipeline for state-of-the-art accuracy (91.3%), MediaPipe for ultra-fast face detection, a Flask API backend, and a premium dark-themed interactive dashboard.
+Emotion.AI is a full-stack, end-to-end computer vision application that analyzes human facial expressions from images, pre-recorded videos, and live webcam streams. It features a Hugging Face Vision Transformer (ViT) pipeline, MediaPipe for ultra-fast face detection, a Flask API backend, and a premium dark-themed interactive dashboard.
 
 ---
 
@@ -39,7 +39,6 @@ EmotionDetection/
 │   │   └── app.js            # Video uploads & WebRTC streaming logic
 │   └── samples/              # Quick-try sample images
 │
-├── eval_model.py             # Local end-to-end evaluation script
 └── README.md                 # Project Documentation (this file)
 ```
 
@@ -69,11 +68,6 @@ python backend/app.py
 Open your browser and navigate to:
 👉 **[http://localhost:5000](http://localhost:5000)**
 
-### 3. Run Local Evaluation
-To test the pipeline against the local sample images and view accuracy metrics:
-```bash
-python eval_model.py
-```
 
 ---
 
